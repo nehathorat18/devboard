@@ -1,0 +1,14 @@
+#Goal- To run end-to-end pipeline by calling them 
+
+
+name: devsecops
+on: 
+  push:
+    branches: feat-devsecops
+
+jobs:
+   codequality:
+      uses: ./.github/workflows/code-quality.yml
+   dependencyscan:
+      uses: ./.github/workflows/dependency-scan.yml
+  
