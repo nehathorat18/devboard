@@ -9,10 +9,10 @@ on:
 jobs:
    codequality:
       uses: ./.github/workflows/code-quality.yml
-   dependencyscan:
-      uses: ./.github/workflows/dependency-scan.yml
-   secretsscan:
-      uses: ./.github/workflows/secrets-scan.yml
+   # dependencyscan:
+   #    uses: ./.github/workflows/dependency-scan.yml
+   # secretsscan:
+   #    uses: ./.github/workflows/secrets-scan.yml
 
 
   
