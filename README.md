@@ -69,6 +69,36 @@ The `cd.yml` workflow deploys using `runs-on: self-hosted`, so you need a server
 
 ---
 
+## Results
+
+**CI job passing** — lint, build, and test steps all succeed before the image is pushed:
+
+<img width="1881" height="856" alt="1ci-completed" src="https://github.com/user-attachments/assets/3743ae86-e1f9-4b21-b4d2-e0e4bc55c1a3" />
+
+
+**Images pushed to Docker Hub:**
+
+<img width="1837" height="871" alt="2-dockerhub" src="https://github.com/user-attachments/assets/a2737e36-61af-429e-9f7f-2af25c2a89e1" />
+<img width="1856" height="882" alt="3-dockerhub" src="https://github.com/user-attachments/assets/4b6eedc4-ef78-4dfa-a7f9-d071b40ff64e" />
+
+
+**Full pipeline (CI → CD) completed successfully:**
+
+<img width="1887" height="492" alt="4-cicdpipelinecompleted" src="https://github.com/user-attachments/assets/70858c04-4c7d-43ad-a135-8f95c9044276" />
+
+
+**Containers running on the self-hosted server after deploy:**
+
+<img width="1897" height="252" alt="5" src="https://github.com/user-attachments/assets/574c76ac-c0b3-4538-9fdb-7ad3092c9425" />
+
+
+**The app, live:**
+
+<img width="1887" height="957" alt="6 done" src="https://github.com/user-attachments/assets/c4cdf571-a382-446b-80cf-01605ea38a80" />
+
+
+---
+
 ## Notes
 
 - Both Docker images are tagged `:v2` — update the tag in the workflow as you version releases.
