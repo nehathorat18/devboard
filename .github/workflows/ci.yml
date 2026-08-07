@@ -1,4 +1,5 @@
-#workflow
+# Goal: lint, build, and test the frontend & backend, then build and push their Docker images
+
 name: CI
 on: 
     push:
@@ -6,11 +7,14 @@ on:
 
 jobs:
     frontend: 
-      runs-on: ubuntu-latest  #runner
+      runs-on: ubuntu-latest  # runner
+
       steps:
+        # Pull the repo code onto the runner
         - name: Checkout Code
           uses: actions/checkout@v7
 
+        # Set up Node.js with npm caching for faster runs
         - name: Set up latest Node.js
           uses: actions/setup-node@v7
           with:
@@ -18,28 +22,34 @@ jobs:
             cache: 'npm'          # Speeds up your workflow by caching dependencies
             cache-dependency-path: frontend/package-lock.json
 
+        # Install dependencies using the lockfile (clean, reproducible install)
         - name: Install dependencies
           run: npm ci --legacy-peer-deps  #peer
           working-directory: frontend
 
+        # Catch code style / quality issues early
         - name: Run linter
           run: npm run lint
           working-directory: frontend
           
+        # Make sure the app actually builds
         - name: Run build
           run: npm run build
           working-directory: frontend
 
+        # Run the test suite
         - name: Run tests
           run: npm run test
           working-directory: frontend
 
+        # Authenticate with Docker Hub before pushing
         - name: Login to Docker Hub
           uses: docker/login-action@v4
           with:
             username: ${{ vars.DOCKERHUB_USERNAME }}
             password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+        # Build the frontend image and push it to Docker Hub
         - name: Build and push Docker image
           uses: docker/build-push-action@v7
           with:
@@ -48,11 +58,14 @@ jobs:
             tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:v2
 
     backend: 
-      runs-on: ubuntu-latest  #runner
+      runs-on: ubuntu-latest  # runner
+
       steps:
+        # Pull the repo code onto the runner
         - name: Checkout Code
           uses: actions/checkout@v7
 
+        # Set up Go with dependency caching
         - name: Set up latest go
           uses: actions/setup-go@v6
           with:
@@ -60,24 +73,29 @@ jobs:
             go-version-file: 'go.mod'
             cache-dependency-path: go.sum
             
+        # Check code formatting
         - name: Run Go Formatter
           run: go fmt
           working-directory: backend
 
+        # Catch suspicious constructs / common mistakes
         - name: Run Go Vet
           run: go vet
           working-directory: backend
           
+        # Run the test suite
         - name: Run Tests
           run: go test
           working-directory: backend
 
+        # Authenticate with Docker Hub before pushing
         - name: Login to Docker Hub
           uses: docker/login-action@v4
           with:
             username: ${{ vars.DOCKERHUB_USERNAME }}
             password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+        # Build the backend image and push it to Docker Hub
         - name: Build and push Docker image
           uses: docker/build-push-action@v7
           with:
@@ -86,6 +104,7 @@ jobs:
             tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-backend:v2   
             
     deploy:
+      # Only deploy once both frontend and backend jobs succeed
       needs: [frontend,backend]
       uses: ./.github/workflows/cd.yml
-      secrets: inherit    
+      secrets: inherit
