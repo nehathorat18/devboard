@@ -4,6 +4,9 @@ A simple project/task tracker — React frontend, Go backend, PostgreSQL databas
 
 > **Branch:** `feat-docker` — basic single-stage Docker setup for local development.
 
+<img width="1907" height="962" alt="booom" src="https://github.com/user-attachments/assets/227d5fb0-bcc1-42f6-945f-9254db688906" />
+
+
 ---
 
 ## Tech Stack
@@ -39,8 +42,9 @@ Open **http://localhost:8080**.
 | Backend  | http://localhost:8081/health  |
 | Postgres | localhost:5432                |
 
-<img width="1222" height="452" alt="dbrunning1" src="https://github.com/user-attachments/assets/3d725844-a162-48b4-81bd-1101587016c7" />
-<img width="1917" height="442" alt="dbrunning2" src="https://github.com/user-attachments/assets/44b819a8-a6b7-4958-a195-3e4b48bc23b5" />
+Quick sanity check that the backend and database are wired up correctly:
+
+<img width="1917" height="442" alt="dbrunning2" src="https://github.com/user-attachments/assets/40cd8006-b3cf-48d1-ae03-b306c8363102" />
 
 
 Stop:
@@ -54,7 +58,6 @@ docker compose down       # add -v to also wipe the database
 ## Manual Setup (optional, for understanding how it works)
 
 <details>
-<summary>Click to expand</summary>
 
 ```bash
 # 1. Create a shared network
@@ -81,10 +84,20 @@ docker run -d --name frontend --network devboard-net -p 8080:5173 devboard-front
 
 Container names matter here: the backend looks for the database as `postgres`, and the frontend looks for the API as `backend`. This only works because all three share the `devboard-net` network — which Compose handles for you automatically.
 
+Containers up and running:
+
+<img width="1306" height="277" alt="finalcontainers" src="https://github.com/user-attachments/assets/d24fc061-87e5-4bfb-8317-a5f73d7ab932" />
+
+
+Frontend before any project data is added:
+
+<img width="1907" height="902" alt="frontend-UI" src="https://github.com/user-attachments/assets/44fd3873-0c0a-4d82-b5f3-4364d90fb923" />
+
+Frontend, backend, DB in same network:
+
+<img width="932" height="500" alt="networkinspect" src="https://github.com/user-attachments/assets/6023429f-de5c-4961-b4e0-4f24d762c57e" />
+
 </details>
-<img width="1306" height="277" alt="finalcontainers" src="https://github.com/user-attachments/assets/a38fc70d-9bc9-4060-a5b1-dcb1bafe5872" />
-<img width="1907" height="902" alt="frontend-UI" src="https://github.com/user-attachments/assets/2faebdd7-8982-4583-89f4-2d43711e253c" />
-<img width="932" height="500" alt="networkinspect" src="https://github.com/user-attachments/assets/8464830a-999a-4722-80ad-8470230cf60b" />
 
 ---
 
