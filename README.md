@@ -39,6 +39,10 @@ Open **http://localhost:8080**.
 | Backend  | http://localhost:8081/health  |
 | Postgres | localhost:5432                |
 
+<img width="1222" height="452" alt="dbrunning1" src="https://github.com/user-attachments/assets/3d725844-a162-48b4-81bd-1101587016c7" />
+<img width="1917" height="442" alt="dbrunning2" src="https://github.com/user-attachments/assets/44b819a8-a6b7-4958-a195-3e4b48bc23b5" />
+
+
 Stop:
 
 ```bash
@@ -78,6 +82,9 @@ docker run -d --name frontend --network devboard-net -p 8080:5173 devboard-front
 Container names matter here: the backend looks for the database as `postgres`, and the frontend looks for the API as `backend`. This only works because all three share the `devboard-net` network — which Compose handles for you automatically.
 
 </details>
+<img width="1306" height="277" alt="finalcontainers" src="https://github.com/user-attachments/assets/a38fc70d-9bc9-4060-a5b1-dcb1bafe5872" />
+<img width="1907" height="902" alt="frontend-UI" src="https://github.com/user-attachments/assets/2faebdd7-8982-4583-89f4-2d43711e253c" />
+<img width="932" height="500" alt="networkinspect" src="https://github.com/user-attachments/assets/8464830a-999a-4722-80ad-8470230cf60b" />
 
 ---
 
