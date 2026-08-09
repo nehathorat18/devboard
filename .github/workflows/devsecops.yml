@@ -18,6 +18,21 @@ jobs:
       secrets: inherit
    codetest:
       uses: ./.github/workflows/code-test.yml
+   sonarscan:
+      uses: ./.github/workflows/sonarscan.yml
+      secrets: inherit
+   dockerpush:
+      uses: ./.github/workflows/docker-push.yml
+      needs: [codequality,dependencyscan,secretsscan,dockerscan,codetest,sonarscan]
+      secrets: inherit
+   deploy:
+      needs: [dockerpush]
+      uses: ./.github/workflows/deploy.yml
+      secrets: inherit
+   dast:
+      needs: [deploy]
+      uses: ./.github/workflows/dast.yml
+      secrets: inherit
    
 
   
