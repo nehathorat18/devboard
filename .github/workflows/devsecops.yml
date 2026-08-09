@@ -19,7 +19,7 @@ jobs:
    codetest:
       uses: ./.github/workflows/code-test.yml
    sonarscan:
-      uses: ./.github/workflows/sonarscan.yml
+      uses: ./.github/workflows/sonar-scan.yml
       secrets: inherit
    dockerpush:
       uses: ./.github/workflows/docker-push.yml
