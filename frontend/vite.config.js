@@ -8,7 +8,7 @@ export default defineConfig({
     host: true,
     port: 5173,
 
-    // Allow requests coming through the AWS Load Balancer
+    // Allow requests coming through the AWS Load Balancer / Envoy Gateway
     allowedHosts: true,
 
     proxy: {
@@ -23,6 +23,8 @@ export default defineConfig({
   preview: {
     host: true,
     port: 5173,
+
+    // Allow requests coming through the AWS Load Balancer
     allowedHosts: true,
 
     proxy: {
