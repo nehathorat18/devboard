@@ -1,0 +1,38 @@
+#Goal- To run end-to-end pipeline by calling them 
+
+
+name: devsecops
+on: 
+   push:
+      branches: feat-devsecops
+
+jobs:
+   codequality:
+      uses: ./.github/workflows/code-quality.yml
+   dependencyscan:
+      uses: ./.github/workflows/dependency-scan.yml
+   secretsscan:
+      uses: ./.github/workflows/secrets-scan.yml
+   dockerscan:
+      uses: ./.github/workflows/docker-scan.yml
+      secrets: inherit
+   codetest:
+      uses: ./.github/workflows/code-test.yml
+   sonarscan:
+      uses: ./.github/workflows/sonar-scan.yml
+      secrets: inherit
+   dockerpush:
+      uses: ./.github/workflows/docker-push.yml
+      needs: [codequality,dependencyscan,secretsscan,dockerscan,codetest,sonarscan]
+      secrets: inherit
+   deploy:
+      needs: [dockerpush]
+      uses: ./.github/workflows/deploy.yml
+      secrets: inherit
+   dast:
+      needs: [deploy]
+      uses: ./.github/workflows/dast.yml
+      secrets: inherit
+   
+
+  
