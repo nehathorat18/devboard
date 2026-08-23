@@ -21,14 +21,14 @@ jobs:
    sonarscan:
       uses: ./.github/workflows/sonar-scan.yml
       secrets: inherit
-   # dockerpush:
-   #    uses: ./.github/workflows/docker-push.yml
-   #    needs: [codequality,dependencyscan,secretsscan,dockerscan,codetest,sonarscan]
-   #    secrets: inherit
-   # deploy:
-   #    needs: [dockerpush]
-   #    uses: ./.github/workflows/deploy.yml
-   #    secrets: inherit
+   dockerpush:
+      uses: ./.github/workflows/docker-push.yml
+      needs: [codequality,dependencyscan,secretsscan,dockerscan,codetest,sonarscan]
+      secrets: inherit
+   deploy:
+      needs: [dockerpush]
+      uses: ./.github/workflows/deploy.yml
+      secrets: inherit
    # dast:
    #    needs: [deploy]
    #    uses: ./.github/workflows/dast.yml
