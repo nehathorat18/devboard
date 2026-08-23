@@ -162,28 +162,6 @@ docker compose down
 
 ---
 
-## Part 3 — The shortcut: `make`
-
-You don't even have to remember the Compose commands. Run `make` to see what's
-available:
-
-```bash
-make           # list all commands
-make setup     # create your .env file (first time only)
-make up        # build and start everything
-make down      # stop everything
-make logs      # watch the logs
-make reset     # wipe the database and start fresh
-make smoke     # quick check that everything works
-```
-
-`make up` creates `.env` for you automatically, so it's the simplest way to start.
-
-> `make` is optional. It's already available on Linux and macOS (on macOS you may
-> need Xcode Command Line Tools: `xcode-select --install`). On Windows, either use
-> WSL or just run the `docker compose` commands from Part 2 directly.
-
----
 
 ## Settings live in `.env`
 
@@ -218,7 +196,6 @@ The browser calls these as `/api/...`; the backend serves them at the root.
 ```
 .
 ├── docker-compose.yml   starts frontend + backend + postgres together
-├── Makefile             short commands (make up, make down, ...)
 ├── .env.example         template for settings (copy to .env)
 ├── frontend/            React app (Vite). Serves the UI, forwards /api
 ├── backend/             Go API (main.go + Dockerfile)
